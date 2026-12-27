@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Website &amp; missed-calls audit</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="audit.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">↗</span> Panos Web Services</div>
+      <button class="button button-sample" type="button" id="sample">Try sample numbers</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Website &amp; missed-calls audit</h1>
+      <p>See how easily customers can reach you and what unanswered inquiries might be worth.</p>
+    </section>
+
+    <div class="layout">
+      <form id="audit-form" class="panel form-panel">
+        <fieldset>
+          <legend>Your business</legend>
+          <label for="business">Business type</label>
+          <select id="business" name="business">
+            <option value="other">Other local business</option>
+            <option value="restaurant">Restaurant or café</option>
+            <option value="salon">Salon or barber</option>
+            <option value="home">Home services</option>
+            <option value="retail">Retail shop</option>
+          </select>
+          <label for="website">Where do customers find you online?</label>
+          <select id="website" name="website">
+            <option value="unknown">Not sure</option>
+            <option value="website">My own website</option>
+            <option value="social">Facebook or another social page only</option>
+            <option value="none">I don’t have an online page</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>What customers can find</legend>
+          <p class="help">Think about what a customer sees on their phone.</p>
+          <div class="check-row">
+            <label for="hours">Current hours</label>
+            <select class="answer" id="hours" name="hours">
+              <option value="unknown">Not sure</option><option value="yes">Easy to find</option><option value="no">Hard to find</option>
+            </select>
+          </div>
+          <div class="check-row">
+            <label for="offering" id="offering-label">Services or products</label>
+            <select class="answer" id="offering" name="offering">
+              <option value="unknown">Not sure</option><option value="yes">Easy to find</option><option value="no">Hard to find</option>
+            </select>
+          </div>
+          <div class="check-row">
+            <label for="contact">A button or link to call</label>
+            <select class="answer" id="contact" name="contact">
+              <option value="unknown">Not sure</option><option value="yes">Easy to find</option><option value="no">Hard to find</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>A typical week</legend>
+          <p class="help" id="week-help">Count new-customer calls and messages together. Leave answers blank if you’re unsure.</p>
+          <div class="field-grid">
+            <div><label for="total">Inquiries received</label><input id="total" name="total" type="number" min="0" step="1" inputmode="numeric" aria-describedby="week-help"></div>
+            <div><label for="missed">Inquiries missed</label><input id="missed" name="missed" type="number" min="0" step="1" inputmode="numeric" aria-describedby="week-help"></div>
+          </div>
+          <label for="sale">Average value of one sale ($)</label>
+          <input id="sale" name="sale" type="number" min="0" step="0.01" inputmode="decimal">
+          <p class="label-text" id="conversion-label">Of the missed inquiries, what share might have bought if you’d replied?</p>
+          <div class="field-grid" role="group" aria-labelledby="conversion-label">
+            <div><label for="low">Low estimate (%)</label><input id="low" name="low" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+            <div><label for="high">High estimate (%)</label><input id="high" name="high" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">See my audit <span aria-hidden="true">↗</span></button>
+          <button class="button button-clear" type="reset">Clear answers</button>
+        </div>
+        <p class="form-note" id="form-note" role="status">Your answers stay on this page.</p>
+      </form>
+
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <header class="results-header">
+          <h2 id="results-title" tabindex="-1">Your audit</h2>
+          <p id="results-status" role="status">Results appear when you run the audit.</p>
+        </header>
+        <div class="results-body">
+          <div class="score-section">
+            <div class="score-top">
+              <h3>Website score</h3>
+              <div class="score-value"><span id="score">—</span><span class="score-unit"> / 100</span></div>
+            </div>
+            <div class="score-track" aria-hidden="true"><div id="score-possible"></div><div id="score-known"></div></div>
+            <p class="result-note" id="score-detail">Four checks, 25 points each.</p>
+            <ul class="score-checks" id="checks" hidden></ul>
+          </div>
+
+          <div class="estimate">
+            <h3>Estimated missed opportunity</h3>
+            <p class="estimate-value" id="estimate-value">—</p>
+            <p id="estimate-detail">Potential sales in a typical week.</p>
+            <p id="formula" class="formula" hidden></p>
+            <p class="result-note" id="estimate-note" hidden>Estimate only. It uses your assumptions and shows sales value before expenses.</p>
+          </div>
+
+          <div class="fixes">
+            <h3>What to fix first</h3>
+            <p id="fixes-empty" class="result-note">Your priorities will appear here.</p>
+            <ol id="recommendations" hidden></ol>
+          </div>
+
+          <div class="next-step">
+            <div>
+              <h3>Next step</h3>
+              <p>Mockup requests are unavailable in this prototype.</p>
+            </div>
+            <button type="button" class="button button-disabled" disabled>Request a free homepage mockup</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
